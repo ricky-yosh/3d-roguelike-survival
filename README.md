@@ -85,6 +85,40 @@ This project aims to capture the **satisfying chaos of horde-slayer games** whil
 * **Version Control:** Git + GitHub
 * **Build Targets:** Desktop + Web
 
+## Rebuild game assets
+
+After cloning, run this from the repository root to generate both Lantern Knight models.
+
+```sh
+python3 scripts/build_assets.py
+```
+
+The build reads the tracked sources under `assets/characters/` and writes to
+`assets/gltf/`, which Git ignores. It checks for meshes, skins and expected
+animation clips before replacing the requested exports. Keep edits in the sources.
+
+| Build option | Required tools besides Python 3.10+ | Output |
+| --- | --- | --- |
+| `--only sculta` | Sculta 0.4.6 and BoneDry 0.2.0 on PATH | `lantern_knight.glb` with idle |
+| `--only blender` | Blender 5.2.0 | `lantern_knight_blender.glb` with idle and run |
+
+Omit the option to build both. No pip packages or MCP setup are required.
+The script finds Blender on PATH or in the default macOS application directory.
+Set `BLENDER` to its executable path for other locations.
+
+To install the tested native CLI revisions with Rust and Git, run these once
+and make sure Cargo's bin directory is on PATH.
+
+```sh
+cargo install --locked --git https://github.com/wrong-nebula/sculta.git --rev 73d672d120cd83ffb480575c829c17800272af33 --bin sculta sculta-cli
+cargo install --locked --git https://github.com/wrong-nebula/bonedry.git --rev be28c17cebe86d4c6d7d508c2ac3c9a39c2efabc --bin bonedry bonedry-cli
+```
+
+Previews stay in Git. To refresh the Sculta preview and its GLB, install
+Jolteon 0.1.0 and run `python3 assets/characters/lantern_knight/sculta/knight.py`.
+When adding new models, register their export command and required clips in
+`scripts/build_assets.py`.
+
 ---
 
 ## 🎯 Portfolio Focus

@@ -1,0 +1,7 @@
+import("../../../gltf/lantern_knight.glb", as="knight")
+stage = studio_cyclorama(size=22,color=(0.055,0.071,0.115),rough=0.85)
+env("studio_soft",ev=-1.4)
+area_light("sun",size=(2,2),ev=4.0,temp=6000,pos=(-3,-4,5))
+area_light("rim",size=(2,2),ev=4.6,temp=3200,pos=(1,2,4))
+camera(fov=19) | frame(knight,fill=1.04,az=-19,el=30)
+render(engine="fast",res=(576,576),tone="agx",strict=true)
